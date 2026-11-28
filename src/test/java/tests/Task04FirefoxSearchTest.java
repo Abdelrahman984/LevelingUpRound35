@@ -16,6 +16,13 @@ public class Task04FirefoxSearchTest extends BaseTest {
         return "firefox";
     }
 
+    /**
+     * Open Mozilla Firefox
+     * Navigate to [https://duckduckgo.com/]
+     * Search for [TestNG]
+     * Assert that the text of the fourth result is [TestNG Tutorial]
+     * Close Mozilla Firefox
+     */
     @Test
     public void verifyFirefoxFourthResult() {
         driver.get("https://duckduckgo.com/");

@@ -11,6 +11,13 @@ import org.testng.annotations.Test;
 import java.util.List;
 
 public class Task05DuckDuckGoSecondResultTest extends BaseTest {
+    /**
+     * Open Google Chrome
+     * Navigate to [https://duckduckgo.com/]
+     * Search for [Cucumber IO]
+     * Assert that the link of the second result contains [https://www.linkedin.com]
+     * Close Google Chrome
+     */
     @Test
     public void verifyDuckDuckGoSecondResult() {
         driver.get("https://duckduckgo.com/");

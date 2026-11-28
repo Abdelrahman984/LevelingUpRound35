@@ -10,7 +10,12 @@ import org.testng.annotations.Test;
 import java.util.List;
 
 public class Task02DuckDuckGoLogoTest extends BaseTest {
-
+    /**
+     * Open Google Chrome
+     * Navigate to [https://duckduckgo.com/]
+     * Assert that the DuckDuckGo logo is displayed
+     * Close Google Chrome
+     */
     @Test
     public void verifyDuckDuckGoLogoIsDisplayed() {
         driver.get("https://duckduckgo.com/");
