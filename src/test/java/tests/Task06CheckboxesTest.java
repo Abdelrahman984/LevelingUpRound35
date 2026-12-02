@@ -30,7 +30,7 @@ public class Task06CheckboxesTest extends BaseTest {
         WebElement checkbox2 = checkboxes.get(1);
 
         if (!checkbox1.isSelected()) {
-            checkbox1.click();
+            wait.until(ExpectedConditions.elementToBeClickable(checkbox1)).click();
         }
 
         Assert.assertTrue(checkbox1.isSelected(), "Checkbox 1 should be checked.");

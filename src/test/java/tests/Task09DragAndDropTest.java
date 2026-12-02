@@ -25,7 +25,11 @@ public class Task09DragAndDropTest extends BaseTest {
 
         Actions actions = new Actions(driver);
         actions.dragAndDrop(source, target).perform();
-        
-        Assert.assertEquals(target.getText(), "Dropped!", "Expected target box text to change to 'Dropped!' after drag-and-drop.");
+
+        Assert.assertEquals(
+                target.getText().trim(),
+                "Dropped!",
+                "Expected target box text to change to 'Dropped!' after drag-and-drop."
+        );
     }
 }

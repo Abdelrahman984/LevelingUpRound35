@@ -14,7 +14,7 @@ public class Task01DuckDuckGoTitleTest extends BaseTest {
     @Test
     public void verifyDuckDuckGoPageTitle() {
         driver.get("https://duckduckgo.com/");
-        var title = driver.getTitle();
-        Assert.assertEquals(title, "Google");
+        String title = driver.getTitle();
+        Assert.assertEquals(title, "Google", "DuckDuckGo page title mismatch.");
     }
 }

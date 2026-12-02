@@ -21,7 +21,8 @@ public class Task08FileUploadTest extends BaseTest {
     public void verifyImageUpload() {
         driver.get("http://the-internet.herokuapp.com/upload");
 
-        String imagePath = Paths.get("src", "test", "resources", "image.jpg")
+        String fileName = "image.jpg";
+        String imagePath = Paths.get("src", "test", "resources", fileName)
                 .toAbsolutePath()
                 .toString();
 
@@ -30,11 +31,16 @@ public class Task08FileUploadTest extends BaseTest {
         );
         fileInput.sendKeys(imagePath);
 
-        driver.findElement(By.id("file-submit")).click();
+        wait.until(ExpectedConditions.elementToBeClickable(By.id("file-submit"))).click();
 
+        WebElement uploadHeading = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.example h3"))
+        );
         WebElement uploadedFile = wait.until(
                 ExpectedConditions.visibilityOfElementLocated(By.id("uploaded-files"))
         );
-        Assert.assertEquals(uploadedFile.getText().trim(), "image.jpg", "Uploaded filename mismatch");
+
+        Assert.assertEquals(uploadHeading.getText().trim(), "File Uploaded!", "Upload confirmation heading mismatch.");
+        Assert.assertEquals(uploadedFile.getText().trim(), fileName, "Uploaded filename mismatch.");
     }
 }

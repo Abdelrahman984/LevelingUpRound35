@@ -26,7 +26,9 @@ public class Task04FirefoxSearchTest extends BaseTest {
     @Test
     public void verifyFirefoxFourthResult() {
         driver.get("https://duckduckgo.com/");
-        WebElement searchInput = driver.findElement(By.cssSelector("textarea[name='q']"));
+        WebElement searchInput = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[name='q']"))
+        );
         searchInput.clear();
         searchInput.sendKeys("TestNG", Keys.ENTER);
 
@@ -35,7 +37,7 @@ public class Task04FirefoxSearchTest extends BaseTest {
                 ExpectedConditions.numberOfElementsToBeMoreThan(organicResultLinks, 3)
         );
 
-        String fourthResultText = results.get(3).getText();
-        Assert.assertEquals(fourthResultText, "TestNG Tutorial");
+        String fourthResultText = results.get(3).getText().trim();
+        Assert.assertEquals(fourthResultText, "TestNG Tutorial", "Fourth DuckDuckGo search result text mismatch.");
     }
 }

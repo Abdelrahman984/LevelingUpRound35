@@ -21,7 +21,9 @@ public class Task05DuckDuckGoSecondResultTest extends BaseTest {
     @Test
     public void verifyDuckDuckGoSecondResult() {
         driver.get("https://duckduckgo.com/");
-        WebElement searchInput = driver.findElement(By.cssSelector("textarea[name='q']"));
+        WebElement searchInput = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[name='q']"))
+        );
         searchInput.clear();
         searchInput.sendKeys("Cucumber IO", Keys.ENTER);
 

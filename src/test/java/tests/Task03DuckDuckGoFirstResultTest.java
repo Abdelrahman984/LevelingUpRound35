@@ -17,19 +17,21 @@ public class Task03DuckDuckGoFirstResultTest extends BaseTest {
      * Close Google Chrome
      */
     @Test
-    public void verifyDuckDuckGoFirstResultTest() {
+    public void verifyDuckDuckGoFirstResult() {
         driver.get("https://duckduckgo.com/");
-        WebElement searchInput = driver.findElement(By.cssSelector("textarea[name='q']"));
+        WebElement searchInput = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[name='q']"))
+        );
         searchInput.clear();
         searchInput.sendKeys("Selenium WebDriver", Keys.ENTER);
 
         String expectedUrl = "https://www.selenium.dev/documentation/webdriver/";
         WebElement firstResultLink = wait.until(
-                ExpectedConditions.elementToBeClickable(
+                ExpectedConditions.visibilityOfElementLocated(
                         By.cssSelector("ol.react-results--main > li[data-layout='organic'] a[data-testid='result-title-a']")
                 )
         );
         String actualUrl = firstResultLink.getDomAttribute("href");
-        Assert.assertEquals(actualUrl, expectedUrl);
+        Assert.assertEquals(actualUrl, expectedUrl, "First DuckDuckGo search result URL mismatch.");
     }
 }

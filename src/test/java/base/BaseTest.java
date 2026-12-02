@@ -34,7 +34,12 @@ public class BaseTest {
     @AfterMethod(alwaysRun = true)
     public void teardown() {
         if (driver != null) {
-            driver.quit();
+            try {
+                driver.quit();
+            } finally {
+                driver = null;
+                wait = null;
+            }
         }
     }
 }

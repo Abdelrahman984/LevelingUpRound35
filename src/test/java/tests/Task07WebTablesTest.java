@@ -17,8 +17,8 @@ public class Task07WebTablesTest extends BaseTest {
     @Test
     public void verifyCountryForErnstHandel() {
         driver.get("https://www.w3schools.com/html/html_tables.asp");
-        By countryLocator = By.xpath("//table[@id='customers']//td[text()='Ernst Handel']/following-sibling::td[2]");
+        By countryLocator = By.xpath("//table[@id='customers']//td[normalize-space(.)='Ernst Handel']/following-sibling::td[2]");
         WebElement countryElement = wait.until(ExpectedConditions.visibilityOfElementLocated(countryLocator));
-        Assert.assertEquals(countryElement.getText(), "Austria");
+        Assert.assertEquals(countryElement.getText().trim(), "Austria", "Country for 'Ernst Handel' mismatch.");
     }
 }
