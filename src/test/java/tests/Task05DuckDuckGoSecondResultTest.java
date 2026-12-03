@@ -1,14 +1,10 @@
 package tests;
 
 import base.BaseTest;
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
-import java.util.List;
+import pages.DuckDuckGoHomePage;
+import pages.DuckDuckGoResultsPage;
 
 public class Task05DuckDuckGoSecondResultTest extends BaseTest {
     /**
@@ -20,19 +16,11 @@ public class Task05DuckDuckGoSecondResultTest extends BaseTest {
      */
     @Test
     public void verifyDuckDuckGoSecondResult() {
-        driver.get("https://duckduckgo.com/");
-        WebElement searchInput = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[name='q']"))
-        );
-        searchInput.clear();
-        searchInput.sendKeys("Cucumber IO", Keys.ENTER);
+        DuckDuckGoHomePage duckDuckGoHomePage = new DuckDuckGoHomePage(driver);
+        duckDuckGoHomePage.open();
 
-        By organicResultLinks = By.cssSelector("ol.react-results--main > li[data-layout='organic'] a[data-testid='result-title-a']");
-        List<WebElement> results = wait.until(
-                ExpectedConditions.numberOfElementsToBeMoreThan(organicResultLinks, 1)
-        );
-
-        String secondResultLink = results.get(1).getDomAttribute("href");
+        DuckDuckGoResultsPage resultsPage = duckDuckGoHomePage.search("Cucumber IO");
+        String secondResultLink = resultsPage.getNthResultLink(2);
         Assert.assertTrue(
                 secondResultLink != null && secondResultLink.contains("https://www.linkedin.com"),
                 "Expected second result link to contain 'https://www.linkedin.com', but found: " + secondResultLink
