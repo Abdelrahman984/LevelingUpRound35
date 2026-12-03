@@ -1,12 +1,9 @@
 package tests;
 
 import base.BaseTest;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pages.DroppablePage;
 
 public class Task09DragAndDropTest extends BaseTest {
     /**
@@ -18,16 +15,11 @@ public class Task09DragAndDropTest extends BaseTest {
      */
     @Test
     public void verifyDroppedMessageAppeared() {
-        driver.get("https://jqueryui.com/resources/demos/droppable/default.html");
-
-        WebElement source = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("draggable")));
-        WebElement target = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("droppable")));
-
-        Actions actions = new Actions(driver);
-        actions.dragAndDrop(source, target).perform();
-
+        DroppablePage droppablePage = new DroppablePage(driver);
+        droppablePage.open();
+        droppablePage.dragBoxToTarget();
         Assert.assertEquals(
-                target.getText().trim(),
+                droppablePage.getTargetText(),
                 "Dropped!",
                 "Expected target box text to change to 'Dropped!' after drag-and-drop."
         );
