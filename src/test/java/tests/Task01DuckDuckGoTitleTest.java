@@ -3,6 +3,7 @@ package tests;
 import base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pages.DuckDuckGoHomePage;
 
 public class Task01DuckDuckGoTitleTest extends BaseTest {
     /**
@@ -13,8 +14,8 @@ public class Task01DuckDuckGoTitleTest extends BaseTest {
      */
     @Test
     public void verifyDuckDuckGoPageTitle() {
-        driver.get("https://duckduckgo.com/");
-        String title = driver.getTitle();
-        Assert.assertEquals(title, "Google", "DuckDuckGo page title mismatch.");
+        DuckDuckGoHomePage duckDuckGoHomePage = new DuckDuckGoHomePage(driver);
+        duckDuckGoHomePage.open();
+        Assert.assertEquals(duckDuckGoHomePage.getTitle(), "Google", "DuckDuckGo page title mismatch.");
     }
 }
