@@ -28,6 +28,14 @@ public abstract class BasePage {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 
+    protected void click(By locator) {
+        wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
+    }
+
+    protected void click(WebElement element) {
+        wait.until(ExpectedConditions.elementToBeClickable(element)).click();
+    }
+
     protected List<WebElement> waitForMinimumElements(By locator, int minCount) {
         return wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(locator, minCount - 1));
     }
