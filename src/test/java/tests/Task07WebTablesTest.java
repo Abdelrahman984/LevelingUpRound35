@@ -16,6 +16,6 @@ public class Task07WebTablesTest extends BaseTest {
     public void verifyCountryForErnstHandel() {
         WebTablesPage webTablesPage = new WebTablesPage(driver);
         webTablesPage.open();
-        Assert.assertEquals(webTablesPage.countryName(), "Austria", "Country for 'Ernst Handel' mismatch.");
+        Assert.assertEquals(webTablesPage.getCountryByCompany("Ernst Handel"), "Austria", "Country for 'Ernst Handel' mismatch.");
     }
 }

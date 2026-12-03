@@ -1,11 +1,9 @@
 package tests;
 
 import base.BaseTest;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pages.FileUploadPage;
 
 import java.nio.file.Paths;
 
@@ -19,28 +17,15 @@ public class Task08FileUploadTest extends BaseTest {
      */
     @Test
     public void verifyImageUpload() {
-        driver.get("http://the-internet.herokuapp.com/upload");
-
         String fileName = "image.jpg";
-        String imagePath = Paths.get("src", "test", "resources", fileName)
+        String filePath = Paths.get("src", "test", "resources", fileName)
                 .toAbsolutePath()
                 .toString();
 
-        WebElement fileInput = wait.until(
-                ExpectedConditions.presenceOfElementLocated(By.id("file-upload"))
-        );
-        fileInput.sendKeys(imagePath);
-
-        wait.until(ExpectedConditions.elementToBeClickable(By.id("file-submit"))).click();
-
-        WebElement uploadHeading = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(By.cssSelector("div.example h3"))
-        );
-        WebElement uploadedFile = wait.until(
-                ExpectedConditions.visibilityOfElementLocated(By.id("uploaded-files"))
-        );
-
-        Assert.assertEquals(uploadHeading.getText().trim(), "File Uploaded!", "Upload confirmation heading mismatch.");
-        Assert.assertEquals(uploadedFile.getText().trim(), fileName, "Uploaded filename mismatch.");
+        FileUploadPage fileUploadPage = new FileUploadPage(driver);
+        fileUploadPage.open();
+        fileUploadPage.uploadFile(filePath);
+        Assert.assertEquals(fileUploadPage.getUploadHeading(), "File Uploaded!", "Upload confirmation heading mismatch.");
+        Assert.assertEquals(fileUploadPage.getUploadedFileName(), fileName, "Uploaded filename mismatch.");
     }
 }
