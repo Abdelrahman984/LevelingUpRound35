@@ -20,6 +20,6 @@ public class WebTablesPage extends BasePage {
     }
 
     public String getCountryByCompany(String companyName) {
-        return waitForVisibility(countryLocatorForCompany(companyName)).getText().trim();
+        return getText(countryLocatorForCompany(companyName));
     }
 }

@@ -27,12 +27,10 @@ public class FileUploadPage extends BasePage {
     }
 
     public String getUploadHeading() {
-        return waitForVisibility(UPLOAD_HEADING).getText().trim();
+        return getText(UPLOAD_HEADING);
     }
 
     public String getUploadedFileName() {
-        return waitForVisibility(UPLOAD_FILE_NAME).getText().trim();
+        return getText(UPLOAD_FILE_NAME);
     }
-
-
 }

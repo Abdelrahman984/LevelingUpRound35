@@ -28,6 +28,10 @@ public abstract class BasePage {
         return wait.until(ExpectedConditions.presenceOfElementLocated(locator));
     }
 
+    protected String getText(By locator) {
+        return waitForVisibility(locator).getText().trim();
+    }
+
     protected void click(By locator) {
         wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
