@@ -50,14 +50,6 @@ public abstract class BasePage {
         element.sendKeys(text, Keys.ENTER);
     }
 
-    protected boolean isElementDisplayed(By locator) {
-        try {
-            return waitForVisibility(locator).isDisplayed();
-        } catch (TimeoutException e) {
-            return false;
-        }
-    }
-
     protected boolean isAnyElementDisplayed(By locator) {
         try {
             return Boolean.TRUE.equals(
