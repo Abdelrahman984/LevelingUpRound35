@@ -21,7 +21,6 @@ public class Task03DuckDuckGoFirstResultTest extends BaseTest {
 
         DuckDuckGoResultsPage resultsPage = duckDuckGoHomePage.search("Selenium WebDriver");
         String expectedUrl = "https://www.selenium.dev/documentation/webdriver/";
-
         String actualUrl = resultsPage.getNthResultLink(1);
         Assert.assertEquals(actualUrl, expectedUrl, "First DuckDuckGo search result URL mismatch.");
     }
