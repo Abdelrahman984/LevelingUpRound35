@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="LevelingUpRound35 Test Suite">
+    <test name="All Tasks">
+        <classes>
+            <class name="tests.Task01DuckDuckGoTitleTest"/>
+            <class name="tests.Task02DuckDuckGoLogoTest"/>
+            <class name="tests.Task03DuckDuckGoFirstResultTest"/>
+            <class name="tests.Task04FirefoxSearchTest"/>
+            <class name="tests.Task05DuckDuckGoSecondResultTest"/>
+            <class name="tests.Task06CheckboxesTest"/>
+            <class name="tests.Task07WebTablesTest"/>
+            <class name="tests.Task08FileUploadTest"/>
+            <class name="tests.Task09DragAndDropTest"/>
+            <class name="tests.Task11ExternalDataSearchTest"/>
+        </classes>
+    </test>
+</suite>
