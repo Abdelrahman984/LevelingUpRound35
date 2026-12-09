@@ -7,10 +7,10 @@ import pages.DuckDuckGoHomePage;
 import pages.DuckDuckGoResultsPage;
 
 public class Task04FirefoxSearchTest extends BaseTest {
-    //    @Override
-    protected String getBrowser() {
-        return "firefox";
-    }
+//    @Override
+//    protected String getBrowser() {
+//        return "firefox";
+//    }
 
     /**
      * Open Mozilla Firefox
