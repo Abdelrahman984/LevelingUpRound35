@@ -28,29 +28,32 @@ public abstract class BaseTest {
     public void setup() {
         String browser = getBrowser().trim().toLowerCase();
         String executionType = ConfigReader.get("ExecutionType").toLowerCase();
+        boolean headless = Boolean.parseBoolean(ConfigReader.get("Headless"));
 
         driver = switch (executionType) {
-            case "local" -> createLocalDriver(browser);
-            case "grid" -> createRemoteDriver(browser, ConfigReader.get("GridUrl"));
+            case "local" -> createLocalDriver(browser, headless);
+            case "grid" -> createRemoteDriver(browser, ConfigReader.get("GridUrl"), headless);
             default -> throw new IllegalArgumentException("Unsupported execution type: " + executionType);
         };
-        driver.manage().window().maximize();
+        if (!headless) {
+            driver.manage().window().maximize();
+        }
     }
 
-    private WebDriver createLocalDriver(String browser) {
+    private WebDriver createLocalDriver(String browser, boolean headless) {
         return switch (browser) {
-            case "chrome" -> new ChromeDriver();
-            case "firefox" -> new FirefoxDriver();
-            case "edge" -> new EdgeDriver();
+            case "chrome" -> new ChromeDriver(createChromeOptions(headless));
+            case "firefox" -> new FirefoxDriver(createFirefoxOptions(headless));
+            case "edge" -> new EdgeDriver(createEdgeOptions(headless));
             default -> throw new IllegalArgumentException("Unsupported browser: " + browser);
         };
     }
 
-    private WebDriver createRemoteDriver(String browser, String gridUrl) {
+    private WebDriver createRemoteDriver(String browser, String gridUrl, boolean headless) {
         Capabilities options = switch (browser) {
-            case "chrome" -> new ChromeOptions();
-            case "firefox" -> new FirefoxOptions();
-            case "edge" -> new EdgeOptions();
+            case "chrome" -> createChromeOptions(headless);
+            case "firefox" -> createFirefoxOptions(headless);
+            case "edge" -> createEdgeOptions(headless);
             default -> throw new IllegalArgumentException("Unsupported browser: " + browser);
         };
         try {
@@ -60,6 +63,30 @@ public abstract class BaseTest {
         } catch (MalformedURLException | IllegalArgumentException e) {
             throw new IllegalArgumentException("Invalid GridUrl: " + gridUrl, e);
         }
+    }
+
+    private ChromeOptions createChromeOptions(boolean headless) {
+        ChromeOptions options = new ChromeOptions();
+        if (headless) {
+            options.addArguments("--headless=new", "--window-size=1920,1080", "--no-sandbox", "--disable-dev-shm-usage");
+        }
+        return options;
+    }
+
+    private FirefoxOptions createFirefoxOptions(boolean headless) {
+        FirefoxOptions options = new FirefoxOptions();
+        if (headless) {
+            options.addArguments("-headless", "--width=1920", "--height=1080");
+        }
+        return options;
+    }
+
+    private EdgeOptions createEdgeOptions(boolean headless) {
+        EdgeOptions options = new EdgeOptions();
+        if (headless) {
+            options.addArguments("--headless=new", "--window-size=1920,1080");
+        }
+        return options;
     }
 
     @AfterMethod(alwaysRun = true)
